@@ -30,6 +30,8 @@ function getFuzzyCutoff(termLength) {
   return 0.48;
 }
 
+const LLPIN_NORMALIZED_RE = /^[A-Z]{3}\d{4}$/;
+
 /**
  * Normalize a raw user query into identifier, text, and canonical forms.
  * Caps overly long queries and reports truncation explicitly.
@@ -45,23 +47,41 @@ export function prepareSearchQuery(rawQuery) {
       textQuery: '',
       canonicalQuery: '',
       isIdentifierLike: false,
+      identifierKeyword: null,
     };
   }
 
   const isTruncated = cleaned.length > MAX_QUERY_LENGTH;
   const bounded = isTruncated ? cleaned.slice(0, MAX_QUERY_LENGTH) : cleaned;
 
-  const compact = bounded.replace(/\s+/g, '');
+  const lower = bounded.toLowerCase();
+  if (lower === 'llpin' || lower === 'cin') {
+    return {
+      isEmpty: false,
+      isTruncated,
+      raw: bounded,
+      idQuery: '',
+      textQuery: lower,
+      canonicalQuery: lower,
+      isIdentifierLike: true,
+      identifierKeyword: lower.toUpperCase(),
+    };
+  }
+
+  // Strip optional "CIN:" / "LLPIN:" prefix when user pastes "CIN U91543..."
+  const withoutPrefix = bounded.replace(/^(cin|llpin)\s*[:#-]?\s+/i, '');
+  const compact = withoutPrefix.replace(/\s+/g, '');
   const isIdentifierLike = /^[A-Za-z0-9-]+$/.test(compact) && /\d/.test(compact);
 
   return {
     isEmpty: false,
     isTruncated,
     raw: bounded,
-    idQuery: normalizeIdentifier(bounded),
-    textQuery: normalizeText(bounded),
-    canonicalQuery: canonicalizeCompanyName(bounded),
+    idQuery: normalizeIdentifier(withoutPrefix),
+    textQuery: normalizeText(withoutPrefix),
+    canonicalQuery: canonicalizeCompanyName(withoutPrefix),
     isIdentifierLike,
+    identifierKeyword: null,
   };
 }
 
@@ -264,6 +284,28 @@ export function searchCompanies(searchIndex, rawQuery, filters = {}) {
         tier: 0,
         score: 0,
       }));
+  }
+
+  // Handle literal identifier-type keyword queries ("LLPIN" or "CIN") without
+  // falling into fuzzy company-name matching.
+  if (query.identifierKeyword) {
+    if (query.identifierKeyword === 'LLPIN') {
+      return records
+        .filter(
+          (record) =>
+            Boolean(record) &&
+            matchesFilters(record, filters) &&
+            LLPIN_NORMALIZED_RE.test(record._search?.idNormalized || '')
+        )
+        .map((item) => ({
+          item,
+          matchType: 'exact_id',
+          matchReason: 'LLPIN record',
+          tier: 1,
+          score: 0,
+        }));
+    }
+    return [];
   }
 
   // Deduplicate strictly by dataset docId (never by company_number)

@@ -126,13 +126,22 @@ export default function App() {
     }
 
     if (results.length === 0) {
+      if (trimmedQuery.toLowerCase() === 'llpin') {
+        return (
+          <EmptyState
+            variant="no-llpin-records"
+            query={trimmedQuery}
+            onClearQuery={() => handleQueryChange('', true)}
+          />
+        );
+      }
       const hasFacetFilter =
         filters.state !== 'ALL' || filters.status !== 'ALL';
       return (
         <EmptyState
           variant={hasFacetFilter ? 'no-filtered-results' : 'no-search-results'}
           query={trimmedQuery}
-          onClearQuery={() => handleQueryChange('')}
+          onClearQuery={() => handleQueryChange('', true)}
           onClearFilters={() => setFilters(clearAllFilters())}
           onResetAll={handleResetAll}
         />

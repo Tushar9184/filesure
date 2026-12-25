@@ -54,9 +54,10 @@ export default function Layout({ totalCompanies = 0, onResetHome, children }) {
 
       <footer className="border-t border-border bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
-          <span>FileSure — Indian Corporate Registry Search</span>
+          <span>FileSure — Company Registry Search</span>
           <span>
-            Built for Chartered Accountants, Legal Counsel &amp; Corporate Professionals
+            Demo dataset — Contains 600 fictional company records. Not official MCA
+            data.
           </span>
         </div>
       </footer>

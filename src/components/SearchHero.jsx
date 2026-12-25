@@ -41,15 +41,21 @@ export default function SearchHero({
   return (
     <section className="pb-2">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">
-          Corporate Registry Lookup
-        </p>
-        <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-          Verify Indian companies by name, prior name, or CIN
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">
+            Corporate Registry Lookup
+          </p>
+          <span className="text-xs text-ink-muted bg-surface-muted border border-border px-2 py-0.5 rounded-md">
+            Demo dataset — 600 fictional company records. Not official MCA data.
+          </span>
+        </div>
+        <h1 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          Search Indian companies by name, prior name, or CIN
         </h1>
         <p className="mt-1.5 text-sm sm:text-base text-ink-secondary leading-relaxed">
-          Search across 600 corporate records with typo tolerance, historical name
-          resolution, jurisdiction &amp; status filters, and CSV export.
+          Search across 600 fictional corporate records with typo tolerance,
+          historical name resolution, jurisdiction &amp; status filters, and CSV
+          export.
         </p>
       </div>
 

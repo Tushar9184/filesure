@@ -81,6 +81,30 @@ export default function EmptyState({
     );
   }
 
+  if (variant === 'no-llpin-records') {
+    return (
+      <div className="mt-6 bg-surface border border-border rounded-xl p-6 sm:p-8 text-center shadow-card">
+        <h2 className="text-base font-semibold text-ink">
+          No LLPIN records available in this dataset
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-secondary max-w-lg mx-auto">
+          This demo dataset contains 600 CIN-registered companies and 0 LLPIN
+          records. Try searching by a company name, previous name, or 21-character
+          CIN.
+        </p>
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={onClearQuery}
+            className="px-4 py-2 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-sm font-medium transition-colors cursor-pointer"
+          >
+            Clear search
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (variant === 'no-search-results') {
     return (
       <div className="mt-6 bg-surface border border-border rounded-xl p-6 sm:p-8 text-center shadow-card">

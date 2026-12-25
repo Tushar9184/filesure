@@ -468,4 +468,16 @@ describe('Company Search Engine', () => {
     assert.equal(hits.length, 1);
     assert.equal(hits[0].item.company_number, 'U10001MH2020PTC000001');
   });
+
+  it('does not return unrelated companies when searching literal "LLPIN" or "CIN" keywords', () => {
+    // On the 600-company dataset (0 LLPINs), "LLPIN" must return 0 results, not 113 fuzzy hits
+    assert.equal(searchCompanies(index, 'LLPIN').length, 0);
+    assert.equal(searchCompanies(index, 'llpin').length, 0);
+    assert.equal(searchCompanies(index, 'CIN').length, 0);
+
+    // Prefixed identifier query "CIN U91543WB1991PTC100411" should still find the company
+    const prefixedCin = searchCompanies(index, 'CIN U91543WB1991PTC100411');
+    assert.equal(prefixedCin.length, 1);
+    assert.equal(prefixedCin[0].item.company_number, 'U91543WB1991PTC100411');
+  });
 });
