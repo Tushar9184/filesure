@@ -405,6 +405,13 @@ describe('Company Search Engine', () => {
     const sparseIndex = createCompanySearchIndex([records[0], null, records[1]]);
     assert.equal(sparseIndex.docIdMap.get(records[1]), 2);
 
+    // Empty query with active state & status filters must not throw on null/hole records
+    const emptyFiltered = searchCompanies(sparseIndex, '', {
+      state: 'Maharashtra',
+      status: 'Active',
+    });
+    assert.equal(emptyFiltered.length, 2);
+
     const fuzzyHits = searchCompanies(sparseIndex, 'Secnd Valid');
     assert.equal(fuzzyHits.length, 1);
     assert.equal(fuzzyHits[0].item.company_number, 'U10002MH2020PTC000002');

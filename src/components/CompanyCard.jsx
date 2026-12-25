@@ -68,7 +68,7 @@ export default function CompanyCard({ entry }) {
               <button
                 type="button"
                 onClick={handleCopyCin}
-                aria-label={`Copy CIN ${company.company_number}`}
+                aria-label={`Copy CIN ${company.company_number} for ${company.name}`}
                 className="text-[11px] font-sans font-medium text-forest-700 hover:text-forest-900 px-1.5 py-0.5 rounded bg-forest-50 hover:bg-forest-100 transition-colors shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
               >
                 <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>

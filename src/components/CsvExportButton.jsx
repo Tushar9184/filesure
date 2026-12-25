@@ -22,6 +22,7 @@ export default function CsvExportButton({ results, totalCount, filters, query })
       type="button"
       onClick={handleExport}
       disabled={exportCount === 0}
+      aria-label={`Export ${exportCount} ${exportCount === 1 ? 'company' : 'companies'} to CSV`}
       className="w-full lg:w-auto justify-center h-10 px-4 rounded-lg border border-forest-700 bg-surface hover:bg-forest-50 disabled:opacity-45 disabled:hover:bg-surface text-forest-800 text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
       title={
         isFiltered

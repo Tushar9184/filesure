@@ -143,6 +143,7 @@ export function createCompanySearchIndex(records) {
 }
 
 function matchesFilters(record, filters) {
+  if (!record || typeof record !== 'object') return false;
   if (!filters) return true;
   if (filters.state && filters.state !== 'ALL' && record.state !== filters.state) {
     return false;
@@ -255,7 +256,7 @@ export function searchCompanies(searchIndex, rawQuery, filters = {}) {
 
   if (query.isEmpty) {
     return records
-      .filter((record) => matchesFilters(record, filters))
+      .filter((record) => Boolean(record) && matchesFilters(record, filters))
       .map((item) => ({
         item,
         matchType: 'none',
