@@ -135,6 +135,16 @@ export default function App() {
           />
         );
       }
+      if (trimmedQuery.toLowerCase() === 'cin') {
+        return (
+          <EmptyState
+            variant="cin-keyword"
+            query={trimmedQuery}
+            onSelectExample={(sample) => handleQueryChange(sample, true)}
+            onClearQuery={() => handleQueryChange('', true)}
+          />
+        );
+      }
       const hasFacetFilter =
         filters.state !== 'ALL' || filters.status !== 'ALL';
       return (

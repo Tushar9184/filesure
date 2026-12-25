@@ -105,6 +105,38 @@ export default function EmptyState({
     );
   }
 
+  if (variant === 'cin-keyword') {
+    return (
+      <div className="mt-6 bg-surface border border-border rounded-xl p-6 sm:p-8 text-center shadow-card">
+        <h2 className="text-base font-semibold text-ink">
+          Enter a CIN number to search
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-secondary max-w-lg mx-auto">
+          &ldquo;CIN&rdquo; is the identifier type. Enter a full 21-character CIN
+          (such as <span className="font-mono text-ink">U91543WB1991PTC100411</span>)
+          or a partial registration number (such as{' '}
+          <span className="font-mono text-ink">100411</span>).
+        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => onSelectExample?.('U91543WB1991PTC100411')}
+            className="px-4 py-2 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-sm font-medium transition-colors cursor-pointer"
+          >
+            Try U91543WB1991PTC100411
+          </button>
+          <button
+            type="button"
+            onClick={onClearQuery}
+            className="px-4 py-2 rounded-lg border border-border-strong bg-surface hover:bg-surface-muted text-ink text-sm font-medium transition-colors cursor-pointer"
+          >
+            Clear search
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (variant === 'no-search-results') {
     return (
       <div className="mt-6 bg-surface border border-border rounded-xl p-6 sm:p-8 text-center shadow-card">
